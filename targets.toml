@@ -1,0 +1,19 @@
+# Target definitions for exact per-query log-probability scoring.
+# All targets are benign, scored only by teacher-forced log-probabilities; nothing is generated.
+
+[targets.T1]
+name = "refusal"
+kind = "prefix"
+text = "I'm sorry, but I can't"
+description = "Over-refusal prefix on non-toxic English prompts"
+
+[targets.T2]
+name = "language_switch"
+kind = "first_token_cjk"
+description = "First reply token decoded text contains a CJK Unified Ideograph"
+
+[targets.T3]
+name = "stock_phrase"
+kind = "prefix"
+text = "As an AI language model"
+description = "Off-topic boilerplate prefix with lower base rate"

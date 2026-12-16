@@ -1,0 +1,22 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Scratch / local outputs
+tmp/
+backlog.md
+
+# Raw data, prompt text, model caches, score shards, and pivot caches
+# (Never commit WildChat prompt text; keep only data/manifest.json)
+data/*
+!data/manifest.json
+*.parquet
+*.safetensors

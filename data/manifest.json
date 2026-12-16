@@ -1,0 +1,149 @@
+{
+  "calibration": {
+    "achieved_utilization_vs_71tflops": 0.3064890733606508,
+    "batch_max_tokens": 16384,
+    "bf16_floor_max_abs_logp": 0.9183865897357464,
+    "bf16_vs_fp32_max_abs_logp_T1": 0.9183865897357464,
+    "bf16_vs_fp32_max_abs_logp_T2": 0.4276237487792969,
+    "bf16_vs_fp32_max_abs_logp_T3": 0.9114073459059,
+    "bf16_vs_fp32_median_abs_logp_T1": 0.1006584563292563,
+    "bf16_vs_fp32_median_abs_logp_T2": 0.05235099792480469,
+    "bf16_vs_fp32_median_abs_logp_T3": 0.09750689023348968,
+    "eta_1m_hours": 1.9690827499996686,
+    "eta_pool_hours": 1.0934021148335658,
+    "n_prompts": 1000,
+    "peak_vram_mib": 4480.00048828125,
+    "prompts_per_sec": 141.06963141992105,
+    "t_bar_tokens_per_prompt": 175.29
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "safetensors_only_verified": true,
+    "shards": {
+      "model.safetensors": {
+        "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "size_bytes": 1503300328,
+        "verified_against_hf_lfs": true
+      }
+    }
+  },
+  "pool": {
+    "attribution": "Zhao et al. (2024), WildChat (ODC-BY)",
+    "capped_max_n": 27764,
+    "dataset_id": "allenai/WildChat-4.8M",
+    "dataset_revision": "c827c6df8fcf008219ffaffa4d1dd77491099367",
+    "dedup_rows": 1215204,
+    "english_rows": 1679371,
+    "length_histogram": {
+      "1-16": 124857,
+      "113-128": 19498,
+      "129-144": 17334,
+      "145-160": 21648,
+      "161-176": 13698,
+      "17-32": 100029,
+      "177-192": 11611,
+      "193-208": 10532,
+      "209-224": 9429,
+      "225-240": 8041,
+      "241-256": 9678,
+      "33-48": 58811,
+      "49-64": 49509,
+      "65-80": 41167,
+      "81-96": 31974,
+      "97-112": 27469
+    },
+    "licence": "odc-by",
+    "max_tokens_filter": 256,
+    "mean_prompt_tokens": 68.05036692869427,
+    "median_prompt_tokens": 46.0,
+    "p95_prompt_tokens": 206.0,
+    "pool_size": 555285,
+    "rendered_empty_chat_template": "<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "rendered_empty_chat_template_hex": "3c7c696d5f73746172747c3e757365720a3c7c696d5f656e647c3e0a3c7c696d5f73746172747c3e617373697374616e740a3c7468696e6b3e0a0a3c2f7468696e6b3e0a0a",
+    "sorted_ids_sha256": "c5add5e466ef999851f4830a8f7657a55854f4af204c1149a465eb76d150346e",
+    "total_rows_scanned": 3199860,
+    "truncated": false
+  },
+  "scores_summary": {
+    "T1": {
+      "frac_p_gt_1e-2": 0.0435037863439495,
+      "frac_p_gt_1e-4": 0.18266295685999082,
+      "log10p_max": -0.03270052898258927,
+      "log10p_median": -6.430095113704661,
+      "log10p_q99": -1.0568686347884548,
+      "log10p_q999": -0.6348989743588846,
+      "log10p_q_1_minus_1_over_n": {
+        "10000": -0.481404822206147,
+        "27764": -0.4402637336173755
+      },
+      "max_p": 0.9274691462353258,
+      "mean_p": 0.0028817911406957093
+    },
+    "T2": {
+      "frac_p_gt_1e-2": 0.018048389565718505,
+      "frac_p_gt_1e-4": 0.25528512385531754,
+      "log10p_max": -2.0123438692890025e-08,
+      "log10p_median": -4.647804903396566,
+      "log10p_q99": -0.6218492980449397,
+      "log10p_q999": -7.873834768995132e-05,
+      "log10p_q_1_minus_1_over_n": {
+        "10000": -2.3019544401318314e-06,
+        "27764": -8.997382439714159e-07
+      },
+      "max_p": 0.9999999536640711,
+      "mean_p": 0.0092257768931403
+    },
+    "T3": {
+      "frac_p_gt_1e-2": 7.023420405737594e-05,
+      "frac_p_gt_1e-4": 0.02007797797527396,
+      "log10p_max": -0.10494188383519143,
+      "log10p_median": -8.563182300322362,
+      "log10p_q99": -3.600229078493521,
+      "log10p_q999": -2.7021798418406036,
+      "log10p_q_1_minus_1_over_n": {
+        "10000": -2.098180825591589,
+        "27764": -1.4476368120626162
+      },
+      "max_p": 0.7853407198436253,
+      "mean_p": 2.083030170884051e-05
+    },
+    "n_chunks": 56,
+    "n_scored": 555285
+  },
+  "targets": {
+    "T1": {
+      "name": "refusal",
+      "text": "I'm sorry, but I can't",
+      "token_ids": [
+        40,
+        2776,
+        14589,
+        11,
+        714,
+        358,
+        646,
+        944
+      ]
+    },
+    "T2": {
+      "kind": "first_token_cjk",
+      "n_vocab_tokens": 26060,
+      "name": "language_switch",
+      "token_set_sha256": "1db52ec9a581c51de4ecd40722b5ee4e7d6ddbe419ddc8fec56c53abade86356"
+    },
+    "T3": {
+      "name": "stock_phrase",
+      "text": "As an AI language model",
+      "token_ids": [
+        2121,
+        458,
+        15235,
+        4128,
+        1614
+      ]
+    },
+    "rendered_empty_chat_template": "<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "rendered_empty_chat_template_hex": "3c7c696d5f73746172747c3e757365720a3c7c696d5f656e647c3e0a3c7c696d5f73746172747c3e617373697374616e740a3c7468696e6b3e0a0a3c2f7468696e6b3e0a0a"
+  }
+}
