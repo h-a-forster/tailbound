@@ -1,5 +1,28 @@
 # tailbound
 
+**In plain English:** Before deploying a language model to millions of users, safety teams usually test it on only a few hundred or thousand evaluation queries. How do you estimate the worst failure you'll see across 30,000 or 90,000 real-world queries from a sample of just 1,000? Standard extreme-value statistics try to extrapolate into the unseen tail—and confidence intervals are supposed to tell you how uncertain that extrapolation is—but if the tail shape is misspecified or you treat a parameter interval as a prediction interval, your safety bound can look far more reassuring than it really is.
+
+`tailbound` audits four extreme-value forecasters and nine confidence/prediction interval methods on exact token probabilities from `Qwen/Qwen3-0.6B` over a deduplicated 555,285-query English WildChat pool (`m = 1,000` evaluation draws, `n = 27,764` deployment queries, `R = 2,000` replicates):
+- **Predictive/pivot intervals hit target; confidence intervals under-cover:** On the primary target (`T1`, `"I'm sorry, but I can't"`), predictive and pivot intervals (`I2`, `I3`, `I6`, `I7`) achieve nominal 95% coverage (`0.948`–`0.959`), whereas confidence intervals used as prediction intervals (`0.673`–`0.926`), naive OLS bands (`0.814`), and the log-normal baseline (`0.028`) all under-cover.
+- **No free lunch without tail assumptions:** Without a parametric tail model, the worst deployment query exceeds the largest evaluation query with exact probability `n / (n + m)` (`50/51` at `m = 1,000, n = 50,000`; `90/91` at `n = 90,000`).
+- **Heavier tails break every method:** On the rarer stock-phrase target (`T3`, `"As an AI language model"`), all nine interval methods under-cover (`0.233`–`0.744`), showing how fragile tail extrapolation becomes when real model score distributions deviate from idealized tail shapes.
+
+<details>
+<summary>Key terms (plain English)</summary>
+
+- **Extreme-value theory (EVT):** Statistical methods for estimating rare, worst-case events (the far tail of a distribution) from a limited sample.
+- **Confidence interval vs. prediction interval:** A confidence interval bounds a fixed population parameter (like a quantile $Q(n)$), whereas a prediction interval must also account for the randomness of a *new* realized maximum $W_n$ in deployment.
+- **Peaks Over Threshold (POT) & GPD:** Modeling only the largest observations above a high cutoff $u$ using an Exponential or Generalized Pareto Distribution (GPD) to extrapolate further into the tail.
+- **Under-coverage:** When an advertised 95% upper bound fails to contain the true worst-case outcome more than 5% of the time—making risk look smaller than it is.
+- **Pivot / Bayesian predictive interval:** Interval constructions that explicitly integrate over both parameter uncertainty and future draw variability to achieve accurate finite-sample coverage.
+- **Tail-shape misspecification:** When the true tail decays differently (e.g., heavier or kinked) than the parametric curve assumed by the extrapolator.
+
+</details>
+
+---
+
+## Technical Overview
+
 Empirical coverage audit of extreme-value confidence and prediction intervals for rare-event LLM deployment risk.
 
 ## Overview
